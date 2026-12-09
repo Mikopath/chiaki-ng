@@ -647,6 +647,9 @@ inline bool Controller::HandleSensorEvent(SDL_ControllerSensorEvent event)
 
 inline bool Controller::HandleTouchpadEvent(SDL_ControllerTouchpadEvent event)
 {
+	// Ignore finger touches on the controller touchpad; only the physical
+	// touchpad click is forwarded to the console.
+	return false;
 	auto key = qMakePair(event.touchpad, event.finger);
 	bool exists = touch_ids.contains(key);
 	uint8_t chiaki_id;
